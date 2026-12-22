@@ -6,6 +6,9 @@
 radius = 0.35
 height = 1.8
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_oul6g"]
+radius = 0.35
+
 [node name="Player" type="CharacterBody3D" unique_id=1332680106]
 script = ExtResource("1_oul6g")
 
@@ -18,3 +21,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1674038375]
 current = true
+
+[node name="CeilingCheck" type="ShapeCast3D" parent="." unique_id=2068377371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("SphereShape3D_oul6g")
+target_position = Vector3(0, 0.7, 0)
