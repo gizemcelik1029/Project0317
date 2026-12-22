@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://dflj6jb2il8y0"]
+
+[ext_resource type="PackedScene" uid="uid://dr3khcgxqx2dc" path="res://player/player.tscn" id="1_46lwt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_srpys"]
+albedo_color = Color(0.32156864, 0.27058825, 0.23137255, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_srpys"]
+size = Vector3(10, 0.2, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_46lwt"]
+size = Vector3(10, 0.2, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_46lwt"]
+albedo_color = Color(0.54901963, 0.53333336, 0.49411765, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x25rp"]
+albedo_color = Color(0.76862746, 0.23921569, 0.19607843, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_srpys"]
+material = SubResource("StandardMaterial3D_x25rp")
+radius = 0.3
+height = 0.6
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gmgay"]
+radius = 0.3
+
+[node name="TestLevel" type="Node3D" unique_id=1443018286]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1736574976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1879500206]
+material_override = SubResource("StandardMaterial3D_srpys")
+mesh = SubResource("BoxMesh_srpys")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1506470924]
+shape = SubResource("BoxShape3D_46lwt")
+
+[node name="Walls" type="Node3D" parent="." unique_id=1184727495]
+
+[node name="WallFront" type="CSGBox3D" parent="Walls" unique_id=855957500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5)
+use_collision = true
+size = Vector3(10, 3, 0.2)
+
+[node name="WallBack" type="CSGBox3D" parent="Walls" unique_id=1972914254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 5)
+use_collision = true
+size = Vector3(10, 3, 0.2)
+
+[node name="WallLeft" type="CSGBox3D" parent="Walls" unique_id=1696819787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.5, 0)
+use_collision = true
+size = Vector3(0.2, 3, 10)
+
+[node name="WallRight" type="CSGBox3D" parent="Walls" unique_id=31202044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, 0)
+use_collision = true
+size = Vector3(0.2, 3, 10)
+material = SubResource("StandardMaterial3D_46lwt")
+
+[node name="RoomLight" type="OmniLight3D" parent="." unique_id=830947167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+light_color = Color(1, 0.8862745, 0.72156864, 1)
+light_energy = 3.0
+shadow_enabled = true
+omni_range = 10.0
+
+[node name="TestBall" type="RigidBody3D" parent="." unique_id=790334768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TestBall" unique_id=133684528]
+mesh = SubResource("SphereMesh_srpys")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestBall" unique_id=750861274]
+shape = SubResource("SphereShape3D_gmgay")
+
+[node name="Player" parent="." unique_id=1332680106 instance=ExtResource("1_46lwt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 3)
