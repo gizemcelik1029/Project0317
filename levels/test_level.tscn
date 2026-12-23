@@ -78,3 +78,8 @@ shape = SubResource("SphereShape3D_gmgay")
 
 [node name="Player" parent="." unique_id=1332680106 instance=ExtResource("1_46lwt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 3)
+
+[node name="CrouchTest" type="CSGBox3D" parent="." unique_id=269801833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.4, -2)
+use_collision = true
+size = Vector3(3, 0.2, 2)
