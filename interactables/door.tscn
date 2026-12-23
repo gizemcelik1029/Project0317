@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bfx88ww3k4eq5"]
+
+[ext_resource type="Script" uid="uid://22rspqsh08gd" path="res://interactables/door.gd" id="1_8rerx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rkbax"]
+albedo_color = Color(0.39607844, 0.2627451, 0.19215687, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oul6g"]
+material = SubResource("StandardMaterial3D_rkbax")
+size = Vector3(1, 2.1, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tcnfu"]
+size = Vector3(1, 2.1, 0.08)
+
+[node name="Door" type="AnimatableBody3D" unique_id=1226461472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0.8)
+script = ExtResource("1_8rerx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1466162798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.05, 0.08)
+mesh = SubResource("BoxMesh_oul6g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1481110270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.05, 0)
+shape = SubResource("BoxShape3D_tcnfu")
