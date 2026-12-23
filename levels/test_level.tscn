@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dflj6jb2il8y0"]
 
 [ext_resource type="PackedScene" uid="uid://dr3khcgxqx2dc" path="res://player/player.tscn" id="1_46lwt"]
+[ext_resource type="PackedScene" uid="uid://c0r4guwwtpcfp" path="res://interactables/light_switch.tscn" id="2_x25rp"]
+[ext_resource type="PackedScene" uid="uid://bfx88ww3k4eq5" path="res://interactables/door.tscn" id="3_gmgay"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_srpys"]
 albedo_color = Color(0.32156864, 0.27058825, 0.23137255, 1)
@@ -13,17 +15,6 @@ size = Vector3(10, 0.2, 10)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_46lwt"]
 albedo_color = Color(0.54901963, 0.53333336, 0.49411765, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x25rp"]
-albedo_color = Color(0.76862746, 0.23921569, 0.19607843, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_srpys"]
-material = SubResource("StandardMaterial3D_x25rp")
-radius = 0.3
-height = 0.6
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_gmgay"]
-radius = 0.3
 
 [node name="TestLevel" type="Node3D" unique_id=1443018286]
 
@@ -67,19 +58,16 @@ light_energy = 3.0
 shadow_enabled = true
 omni_range = 10.0
 
-[node name="TestBall" type="RigidBody3D" parent="." unique_id=790334768]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="TestBall" unique_id=133684528]
-mesh = SubResource("SphereMesh_srpys")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TestBall" unique_id=750861274]
-shape = SubResource("SphereShape3D_gmgay")
-
-[node name="Player" parent="." unique_id=1332680106 instance=ExtResource("1_46lwt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 3)
-
 [node name="CrouchTest" type="CSGBox3D" parent="." unique_id=269801833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.4, -2)
 use_collision = true
 size = Vector3(3, 0.2, 2)
+
+[node name="Player" parent="." unique_id=1332680106 instance=ExtResource("1_46lwt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 3)
+
+[node name="LightSwitch" parent="." unique_id=608782431 node_paths=PackedStringArray("target_light") instance=ExtResource("2_x25rp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.4, -4.84)
+target_light = NodePath("../RoomLight")
+
+[node name="Door" parent="." unique_id=1226461472 instance=ExtResource("3_gmgay")]

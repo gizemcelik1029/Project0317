@@ -70,6 +70,9 @@ var capsule: CapsuleShape3D
 @onready var collision: CollisionShape3D = $CollisionShape3D
 @onready var ceiling_check: ShapeCast3D = $CeilingCheck
 
+@onready var interaction_ray: RayCast3D = $Head/Camera3D/InteractionRay
+
+@onready var interaction_prompt: Label = $HUD/Screen/InteractionPrompt
 
 func _ready() -> void:
 
@@ -97,6 +100,9 @@ func _ready() -> void:
 		stand_height - crouch_height,
 		0.0
 	)
+	interaction_ray.add_exception(self)
+	
+	interaction_prompt.hide()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -132,6 +138,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	handle_camera_effects(delta)
+	
+	handle_interaction()
 
 
 func handle_mouse_look(event: InputEventMouseMotion) -> void:
@@ -346,3 +354,30 @@ func handle_camera_effects(delta: float) -> void:
 		bob_offset,
 		bob_weight
 	)
+	
+func handle_interaction() -> void:
+
+	# Başlangıçta yazıyı gizle
+	interaction_prompt.hide()
+
+	# Fare serbestse etkileşim yapma
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		return
+
+	# Işın bir nesneye çarpmıyorsa çık
+	if not interaction_ray.is_colliding():
+		return
+
+	# Çarpılan nesneyi al
+	var collider := interaction_ray.get_collider()
+
+	# Etkileşimli bir nesne mi?
+	if collider is Interactable:
+
+		interaction_prompt.text = "[E] " + collider.get_prompt()
+
+		interaction_prompt.show()
+
+		# E tuşuna basıldı mı?
+		if Input.is_action_just_pressed("interact"):
+			collider.interact()

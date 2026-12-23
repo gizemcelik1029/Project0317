@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c0r4guwwtpcfp"]
+
+[ext_resource type="Script" uid="uid://bbocdailwhlxq" path="res://interactables/light_switch.gd" id="1_0k36u"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oul6g"]
+albedo_color = Color(0.4627451, 0.4627451, 0.4627451, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ai2nq"]
+material = SubResource("StandardMaterial3D_oul6g")
+size = Vector3(0.3, 0.4, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rkbax"]
+size = Vector3(0.3, 0.4, 0.1)
+
+[node name="LightSwitch" type="StaticBody3D" unique_id=608782431]
+script = ExtResource("1_0k36u")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1084117949]
+mesh = SubResource("BoxMesh_ai2nq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1070534126]
+shape = SubResource("BoxShape3D_rkbax")
